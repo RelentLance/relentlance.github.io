@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lance | Building from zero</title>
+<meta name="description" content="46. Building a resale business from zero dollars in Atlanta. Watch me do it.">
+<meta property="og:title" content="Lance | Building from zero">
+<meta property="og:description" content="46. Building a resale business from zero dollars in Atlanta. Watch me do it.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#14213d;--deep:#0c1529;--gold:#fca311;--ink:#ffffff;--soft:#c9d2e3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1d2f57 0%,var(--navy) 45%,var(--deep) 100%);color:var(--ink);font:17px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:56px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+.mark{width:88px;height:88px;margin:0 auto 22px;display:block}
+h1{font-weight:800;font-size:clamp(44px,13vw,60px);line-height:1;margin:0;text-align:center;letter-spacing:-.01em}
+.line{font-size:clamp(20px,5.6vw,24px);font-weight:500;line-height:1.3;text-align:center;margin:16px 0 0}
+.line b{color:var(--gold);font-weight:800}
+.cta{color:var(--soft);text-align:center;margin:10px 0 34px;font-size:17px}
+nav{display:grid;gap:14px}
+nav a{display:block;text-decoration:none;color:var(--navy);background:var(--gold);border-radius:16px;padding:16px 20px;min-height:64px;text-align:center;transition:transform .12s ease}
+nav a:active{transform:scale(.98)}
+nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav a strong{display:block;font-weight:800;font-size:19px;line-height:1.2}
+nav a span{display:block;font-size:15px;font-weight:500;margin-top:2px;opacity:.85}
+nav a.alt{background:transparent;color:var(--ink);border:2px solid rgba(252,163,17,.75)}
+nav a.alt span{color:var(--soft);opacity:1}
+nav a[hidden]{display:none}
+footer{margin-top:auto;padding-top:40px;text-align:center;font-size:14px;color:var(--soft)}
+footer a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){nav a{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 88 88" role="img" aria-label="A gold diamond">
+    <g fill="none" stroke="#fca311" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M22 18h44l16 20-38 40L6 38z"/>
+      <path d="M6 38h76M32 18l-10 20 22 40 22-40-10-20M44 18 32 38M44 18l12 20"/>
+    </g>
+  </svg>
+  <h1>Lance</h1>
+  <p class="line">46. Building a resale business from <b>zero dollars</b> in Atlanta.</p>
+  <p class="cta">Watch me do it.</p>
+  <nav aria-label="Links">
+    <a href="https://www.tiktok.com/@warriorwritings" rel="noopener">
+      <strong>Follow the journey on TikTok</strong>
+      <span>@warriorwritings</span>
+    </a>
+    <a id="updates" href="" rel="noopener" hidden>
+      <strong>Get updates by email</strong>
+      <span>I'll email you when the shop opens</span>
+    </a>
+    <a class="alt" href="/">
+      <strong>American Assets Trading</strong>
+      <span>The business I'm building</span>
+    </a>
+  </nav>
+  <footer>Instagram <a href="https://www.instagram.com/landsharklance/" rel="noopener">@landsharklance</a></footer>
+</main>
+<script>
+{
+  const u = document.getElementById("updates");
+  if (u && /^https:\/\//.test(u.getAttribute("href") || "")) u.hidden = false;
+}
+</script>
+</body>
+</html>
