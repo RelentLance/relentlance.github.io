@@ -1,1 +1,267 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanCut Leads demo: commercial cleaning site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0e2230;--mute:#4f6472;--line:#d6e1e6;--wash:#eef6f8;--bg:#ffffff;--deep:#0b3b4f;--cyan:#16b4c9;--cta:#ff6b3d;--ok:#0f7a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+a{color:var(--deep)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.demo{background:#111;color:#f3f3f3;font-size:14px}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.demo b{color:#ffd24d}
+.demo label{display:flex;gap:8px;align-items:center;font-weight:700}
+.demo input{width:min(260px,60vw);min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff}
+header.top{background:var(--deep);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand svg{width:34px;height:34px;flex:none}
+.call{color:#fff;text-decoration:none;font-weight:700;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.hero{background:linear-gradient(180deg,var(--deep) 0%,#0e4a62 100%);color:#fff;padding:34px 0 46px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center}
+.hero h1{font-size:clamp(34px,6.4vw,54px)}
+.hero p.lede{font-size:clamp(18px,2.4vw,21px);color:#d8ecf2;margin:16px 0 22px;max-width:32em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:14px;border:0;background:var(--cta);color:#fff;font-weight:800;font-size:18px;text-decoration:none;cursor:pointer}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:#bfe3ec;font-size:15px;font-weight:700}
+.trust li::before{content:"✓ ";color:var(--cyan)}
+.scene{width:100%;height:auto;display:block}
+section{padding:46px 0}
+section h2{font-size:clamp(28px,4.6vw,38px)}
+.sub{color:var(--mute);margin:10px 0 24px;max-width:40em}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.services div{background:var(--wash);border-radius:14px;padding:16px}
+.services b{display:block;font-size:18px}
+.services span{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:16px;border-top:4px solid var(--cyan);background:#fff}
+.steps li::before{content:counter(s);display:block;font-weight:800;font-size:30px;color:var(--cyan);line-height:1}
+.steps b{display:block;font-size:18px;margin-top:6px}
+.steps span{color:var(--mute);font-size:15px}
+#walkthrough{background:var(--wash)}
+.formgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+form{background:#fff;border-radius:18px;padding:20px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(14,34,48,.08)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
+input.t,select,textarea{width:100%;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+form .btn{width:100%;margin-top:14px}
+.err{color:#b3261e;font-weight:700;margin:10px 0 0}
+.why{padding-top:6px}
+.why h3{font-size:22px}
+.why ul{margin:10px 0 0;padding-left:1.1em;color:var(--mute)}
+.why li{margin:6px 0}
+#done{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(14,34,48,.08)}
+.card h3{font-size:24px}
+.card .ok{color:var(--ok);font-weight:800;font-size:15px;margin:0 0 6px}
+.phone{background:#0d1117;border-radius:28px;padding:14px;color:#fff;max-width:380px}
+.phone .notch{width:90px;height:6px;border-radius:3px;background:#333;margin:0 auto 12px}
+.phone small{display:block;color:#9aa4b0;font-size:12px;text-align:center;margin-bottom:8px}
+.bubble{background:#2a2f37;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45;white-space:pre-line}
+.bubble+.bubble{margin-top:8px}
+.mail{margin-top:12px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px}
+.mail b{display:block;font-size:15px}
+.mail p{margin:4px 0 0;white-space:pre-line;color:var(--mute)}
+.label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.02em;color:#7a4b00;background:#ffe9b3;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.again{margin-top:16px;background:none;border:2px solid var(--deep);color:var(--deep);min-height:50px;border-radius:12px;font-weight:800;padding:8px 16px;cursor:pointer}
+footer{background:var(--deep);color:#cfe6ee;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:760px){
+ .hero .wrap,.formgrid,#done{grid-template-columns:minmax(0,1fr)}
+ .services,.steps{grid-template-columns:minmax(0,1fr)}
+ .scene{max-width:420px;margin:0 auto}
+ .call{display:none}
+}
+@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap">
+ <span><b>Demo site</b> by CleanCut Leads · sample business, not a real company</span>
+ <label for="bizname">Preview with a company name <input id="bizname" autocomplete="off" placeholder="Company name"></label>
+</div></div>
+<header class="top"><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#16b4c9"/><path d="M11 21l6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bn">Your Cleaning Co.</span></div>
+ <a class="call" href="#walkthrough">Free walkthrough</a>
+</div></header>
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>Offices, clinics and churches, cleaned right every time.</h1>
+  <p class="lede"><span class="bn">Your Cleaning Co.</span> keeps commercial buildings across metro Atlanta spotless after hours, on the schedule you set.</p>
+  <a class="btn" href="#walkthrough">Request a free walkthrough</a>
+  <ul class="trust"><li>Nightly or weekly</li><li>Same crew every visit</li><li>Quote within 24 hours</li></ul>
+ </div>
+ <svg class="scene" viewBox="0 0 420 300" role="img" aria-label="An office building at night with lights on and a cleaning cart in the lobby">
+  <rect x="0" y="0" width="420" height="300" rx="22" fill="#0a2f40"/>
+  <circle cx="352" cy="58" r="20" fill="#e9f6f9" opacity=".9"/>
+  <rect x="70" y="60" width="200" height="210" rx="6" fill="#123f55"/>
+  <g fill="#ffd56b">
+   <rect x="90" y="80" width="34" height="26" rx="3"/><rect x="138" y="80" width="34" height="26" rx="3" opacity=".35"/><rect x="186" y="80" width="34" height="26" rx="3"/><rect x="234" y="80" width="20" height="26" rx="3" opacity=".35"/>
+   <rect x="90" y="122" width="34" height="26" rx="3" opacity=".35"/><rect x="138" y="122" width="34" height="26" rx="3"/><rect x="186" y="122" width="34" height="26" rx="3"/><rect x="234" y="122" width="20" height="26" rx="3"/>
+   <rect x="90" y="164" width="34" height="26" rx="3"/><rect x="138" y="164" width="34" height="26" rx="3"/><rect x="186" y="164" width="34" height="26" rx="3" opacity=".35"/><rect x="234" y="164" width="20" height="26" rx="3"/>
+  </g>
+  <rect x="120" y="206" width="100" height="64" rx="4" fill="#bfeef5"/>
+  <rect x="132" y="236" width="30" height="20" rx="3" fill="#16b4c9"/><rect x="138" y="226" width="4" height="12" fill="#0b3b4f"/>
+  <circle cx="137" cy="259" r="4" fill="#0b3b4f"/><circle cx="157" cy="259" r="4" fill="#0b3b4f"/>
+  <path d="M176 262c10-2 22-2 34 0" stroke="#16b4c9" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="290" y="150" width="90" height="120" rx="6" fill="#0f3a4e"/>
+  <g fill="#ffd56b"><rect x="304" y="166" width="24" height="18" rx="3"/><rect x="342" y="166" width="24" height="18" rx="3" opacity=".35"/><rect x="304" y="198" width="24" height="18" rx="3" opacity=".35"/><rect x="342" y="198" width="24" height="18" rx="3"/></g>
+  <rect x="0" y="270" width="420" height="30" fill="#082533"/>
+ </svg>
+</div></div>
+<section><div class="wrap">
+ <h2>What we clean</h2>
+ <p class="sub">Every building gets a written checklist, so you know exactly what gets done on each visit.</p>
+ <div class="services">
+  <div><b>Offices</b><span>Desks, kitchens, restrooms, trash, floors</span></div>
+  <div><b>Medical and dental</b><span>Waiting rooms and exam areas, disinfected</span></div>
+  <div><b>Churches</b><span>Sanctuaries, classrooms and fellowship halls</span></div>
+  <div><b>Schools and daycares</b><span>Classrooms, restrooms and high-touch surfaces</span></div>
+  <div><b>Retail and showrooms</b><span>Glass, floors and fitting rooms before opening</span></div>
+  <div><b>After construction</b><span>Dust, debris and final detail before move-in</span></div>
+ </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+ <h2>How it works</h2>
+ <ol class="steps">
+  <li><b>Request a walkthrough</b><span>Takes under a minute on the form below.</span></li>
+  <li><b>We visit and quote</b><span>We walk the building with you and send a written quote within 24 hours.</span></li>
+  <li><b>Cleaning starts</b><span>Same crew, same checklist, on the nights you choose.</span></li>
+ </ol>
+</div></section>
+<section id="walkthrough"><div class="wrap">
+ <div id="formbox" class="formgrid">
+  <form id="req" novalidate>
+   <h2 style="font-size:clamp(26px,4vw,32px)">Request a free walkthrough</h2>
+   <p class="sub" style="margin:8px 0 6px">Tell us about the building. We'll call you to set a time.</p>
+   <div class="row2">
+    <div><label class="f" for="name">Your name</label><input class="t" id="name" autocomplete="name"></div>
+    <div><label class="f" for="org">Business or building name</label><input class="t" id="org" autocomplete="organization"></div>
+   </div>
+   <div class="row2">
+    <div><label class="f" for="phone">Phone</label><input class="t" id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+    <div><label class="f" for="email">Email</label><input class="t" id="email" type="email" inputmode="email" autocomplete="email"></div>
+   </div>
+   <div class="row2">
+    <div><label class="f" for="btype">Type of building</label>
+     <select id="btype"><option value="">Choose one</option><option>Office</option><option>Medical or dental</option><option>Church</option><option>School or daycare</option><option>Retail or showroom</option><option>Warehouse or industrial</option><option>After construction</option><option>Other</option></select></div>
+    <div><label class="f" for="sqft">About how many square feet?</label>
+     <select id="sqft"><option value="">Choose one</option><option>Under 2,500</option><option>2,500 to 5,000</option><option>5,000 to 10,000</option><option>10,000 to 25,000</option><option>Over 25,000</option><option>Not sure</option></select></div>
+   </div>
+   <div class="row2">
+    <div><label class="f" for="freq">How often?</label>
+     <select id="freq"><option value="">Choose one</option><option>Every night</option><option>A few times a week</option><option>Once a week</option><option>Every two weeks</option><option>One time</option></select></div>
+    <div><label class="f" for="now">Who cleans it now?</label>
+     <select id="now"><option value="">Choose one</option><option>Nobody yet</option><option>Our own staff</option><option>Another cleaning company</option></select></div>
+   </div>
+   <label class="f" for="when">Best time for a walkthrough</label>
+   <select id="when"><option value="">Choose one</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select>
+   <label class="f" for="notes">Anything we should know? (optional)</label>
+   <textarea id="notes" placeholder="Like: two floors, carpet upstairs, we close at 6"></textarea>
+   <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+   <label class="chk" for="sms"><input type="checkbox" id="sms"> <span>Text me about my walkthrough. Message and data rates may apply. Reply STOP to opt out.</span></label>
+   <p class="err" id="err" hidden></p>
+   <button class="btn" type="submit">Request my free walkthrough</button>
+  </form>
+  <div class="why">
+   <h3>Why owners switch to us</h3>
+   <ul>
+    <li>You get a real person on the phone, not a voicemail box.</li>
+    <li>The same crew learns your building and your preferences.</li>
+    <li>If something gets missed, tell us and we fix it on the next visit.</li>
+   </ul>
+  </div>
+ </div>
+ <div id="done" hidden>
+  <div class="card" id="donecard" tabindex="-1">
+   <p class="ok">Request received</p>
+   <h3>Thanks, <span id="d-first"></span>. We'll call you soon.</h3>
+   <p style="color:var(--mute)"><span id="d-next"></span> We'll set a walkthrough time that works for you and send a written quote within 24 hours of the visit.</p>
+   <button class="again" type="button" id="again">Send another request</button>
+  </div>
+  <div>
+   <span class="label">What the owner gets, seconds later</span>
+   <p class="sub" style="margin:0 0 10px;font-size:14px" id="d-live" aria-live="polite">Sending the live alert…</p>
+   <div class="phone" aria-label="Preview of the owner's phone">
+    <div class="notch"></div>
+    <small id="d-time"></small>
+    <div class="bubble" id="d-text"></div>
+    <div class="bubble" id="d-ack"></div>
+    <div class="mail"><b id="d-subj"></b><p id="d-body"></p></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+<footer><div class="wrap">
+ <span>Sample business for demonstration. Built by CleanCut Leads, a service of The Agents See.</span>
+ <span><span class="bn">Your Cleaning Co.</span> · Metro Atlanta</span>
+</div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const DEFAULT = "Your Cleaning Co.";
+  const bizName = () => ($("bizname").value.trim() || DEFAULT).slice(0, 60);
+  const paint = () => { const n = bizName(); document.querySelectorAll(".bn").forEach(el => { el.textContent = n; }); document.title = n + " | Commercial cleaning (demo)"; };
+  try { const q = new URLSearchParams(location.search).get("biz"); if (q) $("bizname").value = q.slice(0, 60); } catch (e) {}
+  $("bizname").addEventListener("input", paint);
+  paint();
+  const ENDPOINT = "https://maidinheaven.app.n8n.cloud/webhook/cleancut-demo-walkthrough";
+  const val = id => $(id).value.trim();
+  const fmtPhone = s => { const d = s.replace(/\D/g, ""); const t = d.length === 11 && d[0] === "1" ? d.slice(1) : d; return t.length === 10 ? "(" + t.slice(0, 3) + ") " + t.slice(3, 6) + "-" + t.slice(6) : s; };
+  $("req").addEventListener("submit", e => {
+    e.preventDefault();
+    const err = $("err");
+    const name = val("name"), phone = val("phone"), email = val("email");
+    const missing = [];
+    if (!name) missing.push("your name");
+    if (!phone && !email) missing.push("a phone number or email");
+    if (!val("btype")) missing.push("the type of building");
+    if (missing.length) { err.textContent = "Please add " + missing.join(", ") + "."; err.hidden = false; err.scrollIntoView({ block: "center" }); return; }
+    if (val("website")) return;
+    err.hidden = true;
+    const first = name.split(/\s+/)[0];
+    const org = val("org"), btype = val("btype"), sqft = val("sqft") || "size not given", freq = val("freq") || "frequency not given";
+    const now = val("now") || "not answered", when = val("when") || "any time", notes = val("notes");
+    const biz = bizName();
+    const t = new Date();
+    const stamp = t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("d-first").textContent = first;
+    $("d-next").textContent = $("sms").checked && phone ? "A text confirming your request is on its way." : "We'll reach out by " + (phone ? "phone" : "email") + " shortly.";
+    $("d-time").textContent = "Today " + stamp;
+    $("d-text").textContent = "New walkthrough request\n" + name + (org ? ", " + org : "") + "\n" + btype + " · " + sqft + " sq ft\n" + freq + " · cleaned now by: " + now + "\nBest time: " + when + "\n" + (phone ? fmtPhone(phone) : email) + "\nTap to call back while it's fresh.";
+    $("d-ack").textContent = $("sms").checked && phone
+      ? "Auto-reply sent to " + first + ": \"Hi " + first + ", this is " + biz + ". Got your walkthrough request and we'll call you shortly. Reply STOP to opt out.\""
+      : "No auto-text sent: " + (phone ? first + " didn't check the text box." : "no phone number given.");
+    $("d-subj").textContent = "New lead: " + btype + (org ? " · " + org : "") + " · " + name;
+    $("d-body").textContent = "Phone: " + (phone ? fmtPhone(phone) : "none") + "\nEmail: " + (email || "none") + "\nSize: " + sqft + "\nHow often: " + freq + "\nCleaned now by: " + now + "\nBest time: " + when + (notes ? "\nNotes: " + notes : "") + "\nSaved to your lead sheet.";
+    const live = $("d-live");
+    live.textContent = "Sending the live alert…";
+    const payload = new URLSearchParams({ demo_company: biz, name, org, phone, email, building_type: btype, square_feet: val("sqft"), frequency: val("freq"), cleaned_now_by: val("now"), best_time: val("when"), notes, sms_consent: $("sms").checked ? "true" : "false", website: "" });
+    fetch(ENDPOINT, { method: "POST", body: payload })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); live.textContent = "Live alert sent. It's in the owner's email now."; })
+      .catch(() => { live.textContent = "Preview only: the live alert didn't go out from this page."; });
+    $("formbox").hidden = true; $("done").hidden = false;
+    $("donecard").focus({ preventScroll: true });
+    $("walkthrough").scrollIntoView({ block: "start" });
+  });
+  $("again").addEventListener("click", () => {
+    $("req").reset(); $("done").hidden = true; $("formbox").hidden = false;
+    $("walkthrough").scrollIntoView({ block: "start" }); $("name").focus();
+  });
+}
+</script>
+</body>
+</html>
