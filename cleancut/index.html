@@ -147,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
  <div id="formbox" class="formgrid">
   <form id="req" novalidate>
    <h2 style="font-size:clamp(26px,4vw,32px)">Request a free walkthrough</h2>
-   <p class="sub" style="margin:8px 0 6px">Tell us about the building. We'll call you to set a time.</p>
+   <p class="sub" style="margin:8px 0 6px">Tell us about the building. We'll be in touch to set a time.</p>
    <div class="row2">
     <div><label class="f" for="name">Your name</label><input class="t" id="name" autocomplete="name"></div>
     <div><label class="f" for="org">Business or building name</label><input class="t" id="org" autocomplete="organization"></div>
@@ -189,7 +189,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
  <div id="done" hidden>
   <div class="card" id="donecard" tabindex="-1">
    <p class="ok">Request received</p>
-   <h3>Thanks, <span id="d-first"></span>. <span id="d-head">We'll call you soon.</span></h3>
+   <h3>Thanks, <span id="d-first"></span>. <span id="d-head">We'll be in touch soon.</span></h3>
    <p style="color:var(--mute)">We'll set a walkthrough time that works for you and send a written quote within 24 hours of the visit.</p>
    <button class="again" type="button" id="again">Send another request</button>
   </div>
@@ -241,12 +241,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     const t = new Date();
     const stamp = t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     $("d-first").textContent = first;
-    $("d-head").textContent = phone ? "We'll call you soon." : "We'll email you soon.";
     $("d-time").textContent = "Today " + stamp;
     $("d-text").textContent = "New walkthrough request\n" + name + (org ? ", " + org : "") + "\n" + btype + " · " + (val("sqft") ? sqft + " sq ft" : sqft) + "\n" + freq + " · cleaned now by: " + now + "\nBest time: " + when + "\n" + (phone ? fmtPhone(phone) : email) + "\nTap to call back while it's fresh.";
     const sep = /[.!?]$/.test(biz) ? " " : ". ";
     $("d-ack").textContent = $("sms").checked && phone
-      ? "Instant reply to " + first + ": \"Hi " + first + ", this is " + biz + sep + "Got your walkthrough request and we'll call you shortly. Reply STOP to opt out.\""
+      ? "Instant reply to " + first + ": \"Hi " + first + ", this is " + biz + sep + "Got your walkthrough request and we'll be in touch shortly. Reply STOP to opt out.\""
       : "No instant reply: " + (phone ? first + " didn't check the text box." : "no phone number given.");
     $("d-subj").textContent = "New walkthrough request: " + btype + (org ? " · " + org : "") + " · " + name;
     $("d-body").textContent = "Phone: " + (phone ? fmtPhone(phone) : "none") + "\nEmail: " + (email || "none") + "\nSize: " + sqft + "\nHow often: " + freq + "\nCleaned now by: " + now + "\nBest time: " + when + (notes ? "\nNotes: " + notes : "") + "\nSaved to your lead sheet.";
